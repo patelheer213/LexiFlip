@@ -1,0 +1,170 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}
+Dashboard | LexiFlip
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="shape shape1"></div>
+<div class="shape shape2"></div>
+<div class="shape shape3"></div>
+<div class="shape shape4"></div>
+<div class="shape shape5"></div>
+<div class="shape shape6"></div>
+<div class="shape shape7"></div>
+<div class="shape shape8"></div>
+
+<div class="container">
+
+    <nav class="navbar">
+
+        <div class="logo">
+            📚 LexiFlip
+        </div>
+
+        <div class="nav-links">
+
+            <span>👋 {{ request.user.username }}</span>
+
+            <a href="{% url 'logout' %}">Logout</a>
+
+        </div>
+
+    </nav>
+
+    <section class="dashboard">
+
+        <h1>Welcome Back 👋</h1>
+
+        <p>
+            Keep learning. Keep growing.
+        </p>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+
+                <h2>📖</h2>
+
+                <h3>{{ total_words }}</h3>
+
+                <p>Total Words</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h2>❤️</h2>
+
+                <h3>{{ favorite_words }}</h3>
+
+                <p>Favorites</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h2>📚</h2>
+
+                <h3>{{ studied_words }}</h3>
+
+                <p>Studied</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h2>📈</h2>
+
+                <h3>{{ progress }}%</h3>
+
+                <p>Progress</p>
+
+            </div>
+
+        </div>
+        
+        <h2 class="section-title">
+
+            Quick Actions
+
+        </h2>
+
+        <div class="action-grid">
+
+            <a href="{% url 'my_words' %}" class="action-card">
+
+                📚 Vocabulary
+
+            </a>
+
+            <a href="{% url 'study' %}" class="action-card">
+
+                🎓 Study
+
+            </a>
+
+            <a href="{% url 'favorites' %}" class="action-card">
+
+                ❤️ Favorites
+
+            </a>
+
+            <a href="{% url 'profile' %}" class="action-card">
+
+                👤 Profile
+
+            </a>
+
+        </div>
+
+        <div class="recent-card">
+
+    <h2>📚 Recent Vocabulary</h2>
+
+    {% if recent_words %}
+
+        <div class="recent-list">
+
+            {% for word in recent_words %}
+
+                <div class="recent-item">
+
+                    <h3>{{ word.word }}</h3>
+
+                    <p>{{ word.meaning|truncatewords:10 }}</p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+            <div class="view-all">
+
+                <a href="{% url 'my_words' %}" class="btn">
+                    View All Vocabulary →
+                </a>
+
+            </div>
+
+            {% else %}
+
+                <p>No vocabulary has been added by the administrator yet.</p>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

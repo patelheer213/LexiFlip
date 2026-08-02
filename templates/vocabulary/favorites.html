@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}
+Favorites | LexiFlip
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/vocabulary.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="shape shape1"></div>
+<div class="shape shape2"></div>
+<div class="shape shape3"></div>
+<div class="shape shape4"></div>
+<div class="shape shape5"></div>
+<div class="shape shape6"></div>
+<div class="shape shape7"></div>
+<div class="shape shape8"></div>
+
+<div class="container">
+
+    <nav class="navbar">
+
+        <div class="logo">
+            📚 LexiFlip
+        </div>
+
+        <div class="nav-links">
+
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+
+            <a href="{% url 'my_words' %}">Vocabulary</a>
+
+            <a href="{% url 'logout' %}">Logout</a>
+
+        </div>
+
+    </nav>
+
+    <section class="dashboard">
+
+        <h1>❤️ Favorite Words</h1>
+
+        <p>Your saved favorite vocabulary and study words.</p>
+
+        {% if vocabulary_favorites or study_favorites %}
+
+        <!-- Vocabulary Favorites -->
+
+        {% if vocabulary_favorites %}
+
+        <h2 style="margin-top:40px; color:#635BFF;">📚 Vocabulary Favorites</h2>
+
+        <div class="words-grid">
+
+            {% for favorite in vocabulary_favorites %}
+
+            <div class="word-card">
+
+                <h2>{{ favorite.vocabulary.word }}</h2>
+
+                <h4>Meaning</h4>
+
+                <p>{{ favorite.vocabulary.meaning }}</p>
+
+                {% if favorite.vocabulary.example %}
+
+                <h4>Example</h4>
+
+                <p>{{ favorite.vocabulary.example }}</p>
+
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- Study Favorites -->
+
+        {% if study_favorites %}
+
+        <h2 style="margin-top:50px; color:#635BFF;">🎓 Study Favorites</h2>
+
+        <div class="words-grid">
+
+            {% for favorite in study_favorites %}
+
+            <div class="word-card">
+
+                <h2>{{ favorite.study_word.word }}</h2>
+
+                <h4>Meaning</h4>
+
+                <p>{{ favorite.study_word.meaning }}</p>
+
+                {% if favorite.study_word.example %}
+
+                <h4>Example</h4>
+
+                <p>{{ favorite.study_word.example }}</p>
+
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% endif %}
+
+        {% else %}
+
+        <div class="recent-card">
+
+            <h2>No Favorite Words ❤️</h2>
+
+            <p>
+
+                Add words from the Vocabulary or Study page to see them here.
+
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}

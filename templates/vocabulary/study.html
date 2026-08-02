@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Study | LexiFlip{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/study.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="shape shape1"></div>
+<div class="shape shape2"></div>
+<div class="shape shape3"></div>
+<div class="shape shape4"></div>
+<div class="shape shape5"></div>
+<div class="shape shape6"></div>
+<div class="shape shape7"></div>
+<div class="shape shape8"></div>
+
+<div class="container">
+
+    <nav class="navbar">
+
+        <div class="logo">
+            📚 LexiFlip
+        </div>
+
+        <div class="nav-links">
+
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+
+            <a href="{% url 'my_words' %}">Vocabulary</a>
+
+            <a href="{% url 'favorites' %}">Favorites</a>
+
+            <a href="{% url 'profile' %}">Profile</a>
+
+            <a href="{% url 'logout' %}">Logout</a>
+
+        </div>
+
+    </nav>
+
+    {% if words %}
+
+    <section class="study-container">
+
+        <h1>📚 Study Flashcards</h1>
+
+        <p id="cardCounter"></p>
+
+        <div class="flashcard" id="flashcard">
+
+            <div class="flashcard-inner" id="flashcardInner">
+
+                <div class="flashcard-front">
+
+                    <h2 id="word"></h2>
+
+                    <span>Click to Flip</span>
+
+                </div>
+
+                <div class="flashcard-back">
+
+                    <h3>Meaning</h3>
+
+                    <p id="meaning"></p>
+
+                    <hr>
+
+                    <h4>Example</h4>
+
+                    <p id="example"></p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="study-actions">
+
+            <button id="favoriteBtn" class="study-btn favorite-btn">
+                ❤️ Favorite
+            </button>
+
+            <button id="speakBtn" class="study-btn pronounce-btn">
+                🔊 Pronounce
+            </button>
+
+        </div>
+
+        <div class="navigation">
+
+            <button id="prevBtn" class="nav-btn">
+                ◀ Previous
+            </button>
+
+            <button id="nextBtn" class="nav-btn">
+                Next ▶
+            </button>
+
+        </div>
+
+    </section>
+
+    <script>
+
+        const vocabulary = [
+
+            {% for word in words %}
+
+            {
+                id: {{ word.id }},
+                word: "{{ word.word|escapejs }}",
+                meaning: "{{ word.meaning|escapejs }}",
+                example: "{{ word.example|default:''|escapejs }}",
+                favorite: {% if word.id in favorite_ids %}true{% else %}false{% endif %},
+            },
+
+            {% endfor %}
+
+        ];
+
+    </script>
+
+    {% else %}
+
+    <div class="recent-card">
+
+        <h2>No Vocabulary Found 📖</h2>
+
+        <p>
+            The administrator has not added any vocabulary yet.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/study.js' %}"></script>
+{% endblock %}

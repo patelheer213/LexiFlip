@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}
+Vocabulary | LexiFlip
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/vocabulary.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="shape shape1"></div>
+<div class="shape shape2"></div>
+<div class="shape shape3"></div>
+<div class="shape shape4"></div>
+<div class="shape shape5"></div>
+<div class="shape shape6"></div>
+<div class="shape shape7"></div>
+<div class="shape shape8"></div>
+
+<div class="container">
+
+    <nav class="navbar">
+
+        <div class="logo">
+            📚 LexiFlip
+        </div>
+
+        <div class="nav-links">
+
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+
+            <a href="{% url 'favorites' %}">Favorites</a>
+
+            <a href="{% url 'logout' %}">Logout</a>
+
+        </div>
+
+    </nav>
+
+    <section class="dashboard">
+
+        <h1>📚 Vocabulary</h1>
+
+        <p>
+            Explore all your vocabulary here.
+        </p>
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="🔍 Search vocabulary..."
+            >
+
+        </div>
+
+        {% if words %}
+
+        <div class="words-grid">
+
+            {% for word in words %}
+
+            <div class="word-card">
+
+                <h2>{{ word.word }}</h2>
+
+                <h4>Meaning</h4>
+
+                <p>{{ word.meaning }}</p>
+
+                {% if word.example %}
+
+                <h4>Example</h4>
+
+                <p>{{ word.example }}</p>
+
+                {% endif %}
+
+                <div class="word-footer">
+
+                    <button
+                        class="favorite-btn"
+                        data-id="{{ word.id }}">
+
+                        {% if word.id in favorite_ids %}
+                            ❤️ Favorited
+                        {% else %}
+                            🤍 Favorite
+                        {% endif %}
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="recent-card">
+
+            <h2>No Vocabulary Available 📖</h2>
+
+            <p>
+
+                Vocabulary will appear here once the administrator adds words.
+
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% block extra_js %}
+<script src="{% static 'js/search.js' %}"></script>
+{% endblock %}
+
+<script>
+
+document.querySelectorAll(".favorite-btn").forEach(button => {
+
+    button.addEventListener("click", function () {
+
+        const wordId = this.dataset.id;
+        const btn = this;
+
+        fetch(`/favorite/${wordId}/`)
+        .then(() => {
+
+            if (btn.innerHTML.includes("🤍")) {
+                btn.innerHTML = "❤️ Favorited";
+            } else {
+                btn.innerHTML = "🤍 Favorite";
+            }
+
+        });
+
+    });
+
+});
+
+</script>
+{% endblock %}

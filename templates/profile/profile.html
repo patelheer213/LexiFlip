@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}
+Profile | LexiFlip
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="shape shape1"></div>
+<div class="shape shape2"></div>
+<div class="shape shape3"></div>
+<div class="shape shape4"></div>
+<div class="shape shape5"></div>
+<div class="shape shape6"></div>
+<div class="shape shape7"></div>
+<div class="shape shape8"></div>
+
+<div class="container">
+
+    <nav class="navbar">
+
+        <div class="logo">
+            📚 LexiFlip
+        </div>
+
+        <div class="nav-links">
+
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+
+            <a href="{% url 'my_words' %}">Vocabulary</a>
+
+            <a href="{% url 'favorites' %}">Favorites</a>
+
+            <a href="{% url 'logout' %}">Logout</a>
+
+        </div>
+
+    </nav>
+
+    <section class="profile-section">
+
+        <div class="profile-card">
+
+            <div class="avatar">
+
+                👤
+
+            </div>
+
+            <h1>{{ request.user.username }}</h1>
+
+            <p>{{ request.user.email }}</p>
+
+            <div class="stats">
+
+                <div class="stat">
+
+                    <h2>{{ total_words }}</h2>
+
+                    <span>Total Words</span>
+
+                </div>
+
+                <div class="stat">
+
+                    <h2>{{ favorite_words }}</h2>
+
+                    <span>Favorites</span>
+
+                </div>
+
+                <div class="stat">
+
+                    <h2>{{ studied_words }}</h2>
+
+                    <span>Studied</span>
+
+                </div>
+
+                <div class="stat">
+
+                    <h2>{{ progress }}%</h2>
+
+                    <span>Progress</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

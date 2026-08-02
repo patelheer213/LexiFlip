@@ -1,0 +1,205 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}
+LexiFlip | Smart Vocabulary Learning Platform
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="shape shape1"></div>
+<div class="shape shape2"></div>
+<div class="shape shape3"></div>
+<div class="shape shape4"></div>
+
+<div class="shape shape5"></div>
+<div class="shape shape6"></div>
+<div class="shape shape7"></div>
+<div class="shape shape8"></div>
+
+<div class="container">
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            📚 LexiFlip
+
+        </div>
+
+        <div class="nav-links">
+
+            <a href="{% url 'home' %}">Home</a>
+
+            <a href="#about">About</a>
+
+            <a href="/login/">Login</a>
+
+            <a href="/register/" class="nav-btn">Register</a>
+
+        </div>
+
+    </nav>
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+        <div class="hero-left">
+
+            <span class="tag">
+
+                🚀 Smart Vocabulary Learning Platform
+
+            </span>
+
+            <h1>
+
+                Learn Vocabulary
+
+                <span>One Word At A Time.</span>
+
+            </h1>
+
+            <p>
+
+                Improve your English vocabulary with interactive flashcards,
+                pronunciation, favourites, progress tracking and personalized
+                learning — all in one beautiful platform.
+
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="/register/" class="btn">
+
+                    Start Learning →
+
+                </a>
+
+                <a href="#" class="secondary-btn">
+
+                    Learn More
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-right">
+
+            <div class="hero-card">
+
+                <div class="card-header">
+
+                    📖 Word of the Day
+
+                </div>
+
+                <h2>
+
+                    Serendipity
+
+                </h2>
+
+                <p>
+
+                    Finding something wonderful by accident.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+
+   <!-- ================= ABOUT ================= -->
+
+<section id="about" class="about-section">
+
+    <h2>📚 About LexiFlip</h2>
+
+    <p class="about-description">
+
+        LexiFlip is a smart vocabulary learning platform that helps students
+        improve their English through interactive flashcards, pronunciation,
+        favorites, and progress tracking. Vocabulary is managed by the
+        administrator, while learners focus on studying and building their
+        vocabulary in an engaging way.
+
+    </p>
+
+    <div class="about-grid">
+
+        <div class="about-card">
+
+            <h3>📖 Admin Managed Vocabulary</h3>
+
+            <p>
+
+                Vocabulary is carefully added and maintained by the administrator,
+                ensuring learners always study accurate and useful words.
+
+            </p>
+
+        </div>
+
+        <div class="about-card">
+
+            <h3>🎓 Interactive Study</h3>
+
+            <p>
+
+                Learn one word at a time with beautiful flip flashcards,
+                pronunciation support and smooth navigation.
+
+            </p>
+
+        </div>
+
+        <div class="about-card">
+
+            <h3>📈 Track Your Progress</h3>
+
+            <p>
+
+                Save your favorite words and monitor your learning journey
+                through your personalized dashboard.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    </section>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/home.js' %}"></script>
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <p class="copyright">
+
+        © 2026 LexiFlip | Developed with ❤️ using Django
+
+    </p>
+
+</footer>
+{% endblock %}

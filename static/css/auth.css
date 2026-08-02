@@ -1,0 +1,219 @@
+/* ==========================================
+   AUTH SECTION
+========================================== */
+
+.auth-section{
+
+    min-height:85vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:40px 0;
+
+}
+
+/* ==========================================
+   AUTH CARD
+========================================== */
+
+.auth-card{
+
+    width:480px;
+
+    background:#ffffff;
+
+    border-radius:28px;
+
+    padding:45px;
+
+    box-shadow:0 20px 50px rgba(99,91,255,.15);
+
+    transition:.35s;
+
+}
+
+.auth-card:hover{
+
+    transform:translateY(-6px);
+
+}
+
+.auth-card h1{
+
+    font-size:38px;
+
+    color:#2D2F45;
+
+    margin-bottom:10px;
+
+    text-align:center;
+
+}
+
+.auth-card p{
+
+    text-align:center;
+
+    margin-bottom:35px;
+
+}
+
+/* ==========================================
+   FORM
+========================================== */
+
+.input-group{
+
+    display:flex;
+
+    flex-direction:column;
+
+    margin-bottom:22px;
+
+}
+
+.input-group label{
+
+    font-weight:600;
+
+    color:#444;
+
+    margin-bottom:8px;
+
+}
+
+.input-group input{
+
+    width:100%;
+
+    padding:15px 18px;
+
+    border:2px solid #E6E3FF;
+
+    border-radius:14px;
+
+    outline:none;
+
+    font-size:15px;
+
+    font-family:'Poppins',sans-serif;
+
+    transition:.3s;
+
+}
+
+.input-group input:focus{
+
+    border-color:#635BFF;
+
+    box-shadow:0 0 0 4px rgba(99,91,255,.10);
+
+}
+
+.auth-card .btn{
+
+    width:100%;
+
+    border:none;
+
+    cursor:pointer;
+
+    margin-top:10px;
+
+    font-size:16px;
+
+}
+
+/* ==========================================
+   BOTTOM TEXT
+========================================== */
+
+.bottom-text{
+
+    text-align:center;
+
+    margin-top:25px;
+
+    color:#666C84;
+
+}
+
+.bottom-text a{
+
+    color:#635BFF;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+}
+
+.bottom-text a:hover{
+
+    text-decoration:underline;
+
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:600px){
+
+    .auth-card{
+
+        width:100%;
+
+        padding:30px 22px;
+
+    }
+
+}
+
+/* ===========================
+   MESSAGES
+=========================== */
+
+.message{
+
+    background:#efeaff;
+
+    color:#5146E5;
+
+    padding:12px;
+
+    border-radius:12px;
+
+    margin-bottom:18px;
+
+    font-weight:500;
+
+    text-align:center;
+
+}
+
+.error{
+
+    color:#E53935;
+
+    font-size:13px;
+
+    margin-top:6px;
+
+    display:block;
+
+}
+
+.success{
+
+    background:#E8F8EE;
+
+    color:#2E7D32;
+
+    border-left:4px solid #2E7D32;
+
+}
